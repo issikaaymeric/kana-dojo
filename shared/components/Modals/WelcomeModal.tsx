@@ -85,7 +85,7 @@ const WelcomeModal = () => {
       if (typeof window !== 'undefined') {
         sessionStorage.setItem('welcome-return-from-demo', 'true');
       }
-      setIsVisible(false);
+      setTimeout(() => setIsVisible(false), 0);
       return;
     }
 
@@ -185,10 +185,7 @@ const WelcomeModal = () => {
 
             <div className='space-y-4 text-left'>
               <div className='flex items-center gap-3 rounded-lg bg-(--background-color) p-3'>
-                <Palette
-                  className='flex-shrink-0 text-(--main-color)'
-                  size={24}
-                />
+                <Palette className='shrink-0 text-(--main-color)' size={24} />
                 <div>
                   <h3 className='font-semibold text-(--main-color)'>
                     {t('features.theme.title')}
@@ -200,7 +197,7 @@ const WelcomeModal = () => {
               </div>
 
               <div className='flex items-center gap-3 rounded-lg bg-(--background-color) p-3'>
-                <Type className='flex-shrink-0 text-(--main-color)' size={24} />
+                <Type className='shrink-0 text-(--main-color)' size={24} />
                 <div>
                   <h3 className='font-semibold text-(--main-color)'>
                     {t('features.font.title')}
@@ -646,7 +643,7 @@ const WelcomeModal = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className='fixed inset-0 z-[9999] flex items-center justify-center overscroll-none bg-black/40 p-2 backdrop-blur-sm sm:p-4'
+        className='fixed inset-0 z-9999 flex items-center justify-center overscroll-none bg-black/40 p-2 backdrop-blur-sm sm:p-4'
         onClick={e => {
           if (e.target === e.currentTarget) {
             handleClose();
@@ -736,7 +733,7 @@ const WelcomeModal = () => {
                     'text-sm sm:text-base',
                   )}
                 >
-                  <ChevronLeft size={16} className='sm:h-[18px] sm:w-[18px]' />
+                  <ChevronLeft size={16} className='sm:h-4 sm:w-4.5' />
                   <span className='hidden sm:inline'>
                     {t('navigation.previous')}
                   </span>
@@ -761,7 +758,7 @@ const WelcomeModal = () => {
                       ? t('navigation.finishSetup')
                       : t('navigation.next')}
                 </span>
-                <ChevronRight size={16} className='sm:h-[18px] sm:w-[18px]' />
+                <ChevronRight size={16} className='sm:h-4.5 sm:w-4.5' />
               </button>
             </div>
           </div>
